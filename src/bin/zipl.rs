@@ -59,6 +59,8 @@ fn main() -> Result<()> {
 
     if let Ok(config_dir) = env::var("XDG_CONFIG_HOME") {
         cli = cli.merge(Toml::file_exact(format!("{config_dir}/{CONFIG_NAME}")))
+    } else if let Ok(home) = env::var("HOME") {
+        cli = cli.merge(Toml::file_exact(format!("{home}/.config/{CONFIG_NAME}")))
     };
 
     let cli: Cli = cli
