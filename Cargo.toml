@@ -9,8 +9,8 @@ anyhow = "1"
 ureq = { version = "3", features = ["multipart", "json"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0"}
-usage-rs = { version = "7", features = ["validation", "config"] }
-usage-config = { version = "7", features = ["toml"] }
+figment = {version = "0.10", features = ["toml", "env"]}
+clap = {version = "4.6", features = ["derive"]}
 
 [lib]
 name = "zipl_lib"
