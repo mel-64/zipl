@@ -1,3 +1,4 @@
+use crate::error;
 use anyhow::{Result, anyhow};
 use serde::Deserialize;
 use std::path::PathBuf;
@@ -17,12 +18,14 @@ pub fn handle_upload(
         form = form.file("file", f)?
     }
 
-    let response = agent
+    let mut response = agent
         .post(format!("{api_root}/api/upload"))
         .header("Authorization", auth)
-        .send(form)?
-        .body_mut()
-        .read_json::<UploadResponse>()?;
+        .send(form)?;
+
+    error::handle_error(&mut response)?;
+
+    let response = response.body_mut().read_json::<UploadResponse>()?;
 
     Ok(response.files)
 }

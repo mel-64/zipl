@@ -1,3 +1,4 @@
+use crate::error;
 use anyhow::Result;
 use serde::Deserialize;
 use serde_json::json;
@@ -10,14 +11,16 @@ pub fn handle_shorten(
     url: &str,
 ) -> Result<ShortenResponse> {
     let json = json!({"destination": url});
-    let response = agent
+    let mut response = agent
         .post(format!("{api_root}/api/user/urls"))
         .header("Content-Type", "application/json")
         .header("Authorization", auth)
-        .send_json(json)?
-        .body_mut()
-        .read_json::<ShortenResponse>()?;
-    Ok(response)
+        .send_json(json)?;
+
+    error::handle_error(&mut response)?;
+
+    let response = response.body_mut().read_json::<ShortenResponse>()?;
+    Ok(ShortenResponse { url: response.url })
 }
 
 #[derive(Deserialize, Debug)]

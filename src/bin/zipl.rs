@@ -71,6 +71,7 @@ fn main() -> Result<()> {
     let agent: Agent = Agent::config_builder()
         .user_agent(crate::USER_AGENT)
         .https_only(true)
+        .http_status_as_error(false)
         .build()
         .into();
 
